@@ -1,0 +1,731 @@
+{
+  "chapter": "01",
+  "title": "THE WALKERS",
+  "readingOrder": "rtl",
+  "scenes": [
+    {
+      "id": "title",
+      "name": "Title",
+      "type": "title",
+      "heightVh": 100,
+      "theme": "dark",
+      "audioMood": "void",
+      "fxMode": "void",
+      "speedlines": 0,
+      "kicker": "PROLOGUE — FLASH FORWARD",
+      "title": "THE WALKERS",
+      "subtitle": "SCROLL TO ENTER THE ROOFTOP (RTL)"
+    },
+    {
+      "id": "panel-01",
+      "name": "01. Rooftop Pursuit",
+      "type": "panel",
+      "heightVh": 130,
+      "theme": "paper",
+      "audioMood": "pursuit",
+      "fxMode": "pursuit",
+      "handheld": true,
+      "speedlines": 0.25,
+      "maxWidthPx": 960,
+      "mobileSplit": "rtl",
+      "mobileSrc": "./assets/pages/001/p01.webp",
+      "layers": [
+        {
+          "src": "./assets/pages/001/p01_bg.webp",
+          "depth": -0.35,
+          "z": -90,
+          "scale": 1.1
+        },
+        {
+          "src": "./assets/pages/001/p01_stalker.webp",
+          "depth": 0.45,
+          "z": 35,
+          "scale": 1.0,
+          "anim": "stalkerWalk",
+          "frameBreak": true
+        },
+        {
+          "src": "./assets/pages/001/p01_runner.webp",
+          "depth": 0.9,
+          "z": 75,
+          "scale": 1.02,
+          "anim": "runnerStride",
+          "frameBreak": true
+        }
+      ],
+      "flares": [
+        { "x": "11%", "y": "14%", "delay": "0s" },
+        { "x": "70%", "y": "9%", "delay": "1.1s" }
+      ],
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 10,
+        "panYFrom": 6,
+        "panYTo": -6
+      },
+      "captions": [
+        {
+          "text": "*IMPOSSIBLE!!* HOW IS HE ABLE TO SEE ME?",
+          "startAt": 0.28,
+          "endAt": 0.72,
+          "style": {
+            "bottom": "-24px",
+            "right": "24px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel-02",
+      "name": "02. Alleyway Breath",
+      "type": "panel",
+      "heightVh": 120,
+      "theme": "dark",
+      "audioMood": "dread",
+      "fxMode": "alley",
+      "anim": "breathe",
+      "speedlines": 0.65,
+      "noBox": true,
+      "src": "./assets/pages/001/p03.webp",
+      "maxWidthPx": 740,
+      "camera": {
+        "zoomFrom": 1.08,
+        "zoomTo": 1.0,
+        "panXFrom": -16,
+        "panXTo": 12,
+        "panYFrom": -8,
+        "panYTo": 14
+      },
+      "sfx": [
+        {
+          "text": "HUFF... HUFF...",
+          "at": 0.34,
+          "style": {
+            "bottom": "14%",
+            "left": "8%",
+            "fontSize": "clamp(24px, 3.6vw, 42px)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel-03",
+      "name": "03. Trapped & Whistling",
+      "type": "panel",
+      "heightVh": 140,
+      "theme": "paper",
+      "audioMood": "whistle",
+      "fxMode": "whistle",
+      "anim": "tremble",
+      "speedlines": 0,
+      "noBox": true,
+      "src": "./assets/pages/001/p02.webp",
+      "maxWidthPx": 720,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.09,
+        "panXFrom": -10,
+        "panXTo": 10,
+        "panYFrom": 12,
+        "panYTo": -10
+      },
+      "interaction": {
+        "type": "hold",
+        "label": "HOLD TO LISTEN IN THE DARK",
+        "completedLabel": "FOOTSTEPS APPROACHING"
+      },
+      "insets": [
+        {
+          "src": "./assets/pages/001/p02.webp",
+          "alt": "Whistling silhouette close-up",
+          "enterAt": 0.26,
+          "exitAt": 0.82,
+          "style": {
+            "top": "-18px",
+            "right": "4%",
+            "width": "180px",
+            "height": "140px"
+          },
+          "imgStyle": {
+            "width": "340%",
+            "maxWidth": "none",
+            "transform": "translate(-4%, -22%)"
+          }
+        }
+      ],
+      "captions": [
+        {
+          "text": "*WAKE* *UP...* COME ON... WHY CAN'T I GET OUT?!",
+          "startAt": 0.28,
+          "endAt": 0.76,
+          "style": {
+            "bottom": "-18px",
+            "right": "20px"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "text": "PHWEE... WHEE",
+          "at": 0.32,
+          "style": {
+            "top": "24%",
+            "left": "-12px",
+            "fontSize": "clamp(18px, 2.4vw, 28px)",
+            "transform": "rotate(-6deg)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel-04",
+      "name": "04. Found Ya",
+      "type": "panel",
+      "heightVh": 135,
+      "theme": "paper",
+      "audioMood": "dread",
+      "fxMode": "dread",
+      "anim": "tremble",
+      "speedlines": 0.15,
+      "impactAt": 0.48,
+      "src": "./assets/pages/001/p05.webp",
+      "maxWidthPx": 520,
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.1,
+        "panXFrom": -8,
+        "panXTo": 8,
+        "panYFrom": 10,
+        "panYTo": -16
+      },
+      "interaction": {
+        "type": "tap",
+        "taps": 3,
+        "label": "TAP TO STUMBLE BACK",
+        "completedLabel": "CORNERED"
+      },
+      "captions": [
+        {
+          "text": "*FOUND* *YA.*",
+          "startAt": 0.32,
+          "endAt": 0.68,
+          "style": {
+            "top": "-20px",
+            "left": "18px"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "text": "THUP  THUP  THUP",
+          "at": 0.46,
+          "style": {
+            "bottom": "8%",
+            "right": "-10px",
+            "fontSize": "clamp(16px, 2vw, 24px)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel-05",
+      "name": "05. The Masked Stalker",
+      "type": "panel",
+      "heightVh": 145,
+      "theme": "dark",
+      "audioMood": "impact",
+      "fxMode": "impact",
+      "anim": "breathe",
+      "speedlines": 1.0,
+      "impactAt": 0.45,
+      "src": "./assets/pages/001/p04.webp",
+      "maxWidthPx": 640,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.16,
+        "panXFrom": 8,
+        "panXTo": -4,
+        "panYFrom": 16,
+        "panYTo": -14
+      },
+      "interaction": {
+        "type": "hold",
+        "label": "HOLD TO FACE THE STALKER",
+        "completedLabel": "NO ESCAPE"
+      },
+      "captions": [
+        {
+          "text": "HUH... HUH... HE'S *RIGHT* *IN* *FRONT* OF ME.",
+          "startAt": 0.3,
+          "endAt": 0.78,
+          "style": {
+            "bottom": "-22px",
+            "left": "16px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "intro-splash",
+      "name": "Intro — The Walkers",
+      "type": "panel",
+      "heightVh": 150,
+      "theme": "dark",
+      "audioMood": "void",
+      "fxMode": "void",
+      "fullBleed": true,
+      "wipe": "split",
+      "handheld": true,
+      "anim": "breathe",
+      "speedlines": 0,
+      "src": "./assets/pages/intro/splash.webp",
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.03,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 0,
+        "panYTo": 0
+      },
+      "captions": [
+        {
+          "text": "CHAPTER 1: *DREAM*",
+          "startAt": 0.35,
+          "endAt": 0.78,
+          "style": {
+            "bottom": "40px",
+            "right": "40px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p02-01",
+      "name": "06. Morning Walk",
+      "type": "panel",
+      "heightVh": 145,
+      "theme": "paper",
+      "audioMood": "void",
+      "fxMode": "pursuit",
+      "handheld": true,
+      "anim": "runBob",
+      "speedlines": 0,
+      "src": "./assets/pages/002/p01.webp",
+      "maxWidthPx": 460,
+      "camera": {
+        "zoomFrom": 1.16,
+        "zoomTo": 1.02,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 44,
+        "panYTo": -44
+      },
+      "captions": [
+        {
+          "text": "IT WAS JUST ANOTHER *ORDINARY* *AFTERNOON...*",
+          "startAt": 0.25,
+          "endAt": 0.75,
+          "style": {
+            "bottom": "-20px",
+            "left": "-24px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p02-02",
+      "name": "07. Outside the Pharmacy",
+      "type": "panel",
+      "heightVh": 135,
+      "theme": "paper",
+      "audioMood": "void",
+      "fxMode": "void",
+      "noBox": true,
+      "src": "./assets/pages/002/p02.webp",
+      "maxWidthPx": 680,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.24,
+        "panXFrom": 12,
+        "panXTo": -18,
+        "panYFrom": 10,
+        "panYTo": -10
+      },
+      "insets": [
+        {
+          "src": "./assets/pages/002/p02.webp",
+          "alt": "Silhouettes inside the pharmacy",
+          "enterAt": 0.26,
+          "exitAt": 0.84,
+          "style": {
+            "top": "22px",
+            "left": "-24px",
+            "width": "200px",
+            "height": "140px"
+          },
+          "imgStyle": {
+            "width": "320%",
+            "maxWidth": "none",
+            "transform": "translate(-6%, -50%)"
+          }
+        }
+      ],
+      "captions": [
+        {
+          "text": "WAIT... AREN'T THOSE *MY* *GUYS* INSIDE?",
+          "startAt": 0.28,
+          "endAt": 0.76,
+          "style": {
+            "bottom": "-18px",
+            "right": "20px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p02-03",
+      "name": "08. Inside the Pharmacy",
+      "type": "panel",
+      "heightVh": 130,
+      "theme": "paper",
+      "audioMood": "void",
+      "fxMode": "void",
+      "src": "./assets/pages/002/p03.webp",
+      "maxWidthPx": 720,
+      "camera": {
+        "zoomFrom": 1.18,
+        "zoomTo": 1.05,
+        "panXFrom": -42,
+        "panXTo": 32,
+        "panYFrom": 6,
+        "panYTo": -6
+      },
+      "captions": [
+        {
+          "text": "*LUNCH* *TIME.* THEY'RE ALREADY HANGING OUT.",
+          "startAt": 0.26,
+          "endAt": 0.74,
+          "style": {
+            "bottom": "-20px",
+            "left": "20px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p02-04",
+      "name": "09. The Three Friends",
+      "type": "panel",
+      "heightVh": 135,
+      "theme": "paper",
+      "audioMood": "void",
+      "fxMode": "void",
+      "handheld": true,
+      "src": "./assets/pages/002/p04.webp",
+      "maxWidthPx": 900,
+      "mobileSplit": "rtl",
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.16,
+        "panXFrom": -18,
+        "panXTo": 18,
+        "panYFrom": 8,
+        "panYTo": -8
+      },
+      "interaction": {
+        "type": "tap",
+        "taps": 2,
+        "label": "TAP TO CALL OUT",
+        "completedLabel": "WALKING OVER..."
+      }
+    },
+    {
+      "id": "p03-01",
+      "name": "10. Hey!",
+      "type": "panel",
+      "heightVh": 130,
+      "theme": "paper",
+      "audioMood": "void",
+      "fxMode": "void",
+      "noBox": true,
+      "anim": "breathe",
+      "src": "./assets/pages/003/p01.webp",
+      "maxWidthPx": 640,
+      "camera": {
+        "zoomFrom": 1.2,
+        "zoomTo": 1.04,
+        "panXFrom": -14,
+        "panXTo": 10,
+        "panYFrom": 12,
+        "panYTo": -10
+      },
+      "sfx": [
+        {
+          "text": "HEY!!",
+          "at": 0.3,
+          "style": {
+            "top": "12%",
+            "right": "-14px",
+            "fontSize": "clamp(24px, 3vw, 36px)",
+            "transform": "rotate(6deg)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p03-02",
+      "name": "11. Ignored",
+      "type": "panel",
+      "heightVh": 140,
+      "theme": "paper",
+      "audioMood": "whistle",
+      "fxMode": "void",
+      "noBox": true,
+      "anim": "tremble",
+      "src": "./assets/pages/003/p02.webp",
+      "maxWidthPx": 680,
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.16,
+        "panXFrom": -16,
+        "panXTo": 18,
+        "panYFrom": 12,
+        "panYTo": -14
+      },
+      "insets": [
+        {
+          "src": "./assets/pages/003/p02.webp",
+          "alt": "Arshad stunned close-up",
+          "enterAt": 0.34,
+          "exitAt": 0.86,
+          "style": {
+            "bottom": "18px",
+            "right": "-20px",
+            "width": "200px",
+            "height": "150px"
+          },
+          "imgStyle": {
+            "width": "240%",
+            "maxWidth": "none",
+            "transform": "translate(-52%, -56%)"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "text": "SHIIN...",
+          "at": 0.36,
+          "style": {
+            "top": "38%",
+            "left": "-16px",
+            "fontSize": "clamp(20px, 2.5vw, 30px)",
+            "transform": "rotate(-8deg)"
+          }
+        }
+      ],
+      "captions": [
+        {
+          "text": "HEY... HEYY... *HEYY* *GUYS...?*",
+          "startAt": 0.28,
+          "endAt": 0.76,
+          "style": {
+            "bottom": "-20px",
+            "left": "20px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p03-03a",
+      "name": "12a. Ages Since We Hung Out",
+      "type": "panel",
+      "align": "right",
+      "heightVh": 115,
+      "theme": "paper",
+      "audioMood": "void",
+      "fxMode": "void",
+      "handheld": true,
+      "src": "./assets/pages/003/p03_right.webp",
+      "maxWidthPx": 420,
+      "camera": {
+        "zoomFrom": 1.02,
+        "zoomTo": 1.1,
+        "panXFrom": -8,
+        "panXTo": 8,
+        "panYFrom": 8,
+        "panYTo": -8
+      },
+      "captions": [
+        {
+          "text": "MAN, IT'S BEEN AGES SINCE WE HUNG OUT WITH *ARSHAD.*",
+          "startAt": 0.22,
+          "endAt": 0.78,
+          "style": {
+            "bottom": "-20px",
+            "right": "16px"
+          }
+        }
+      ],
+      "inkNotes": [
+        {
+          "text": "HELLO",
+          "at": 0.28,
+          "style": {
+            "top": "26%",
+            "left": "-130px",
+            "fontSize": "clamp(18px, 2.2vw, 26px)",
+            "transform": "rotate(-12deg)"
+          }
+        },
+        {
+          "text": "OYEEE!!",
+          "at": 0.36,
+          "style": {
+            "bottom": "18%",
+            "left": "-155px",
+            "fontSize": "clamp(20px, 2.5vw, 30px)",
+            "transform": "rotate(9deg)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p03-03b",
+      "name": "12b. Hibernating",
+      "type": "panel",
+      "heightVh": 115,
+      "theme": "paper",
+      "audioMood": "void",
+      "fxMode": "void",
+      "handheld": true,
+      "src": "./assets/pages/003/p03_mid.webp",
+      "maxWidthPx": 420,
+      "camera": {
+        "zoomFrom": 1.0,
+        "zoomTo": 1.1,
+        "panXFrom": 8,
+        "panXTo": -8,
+        "panYFrom": 10,
+        "panYTo": -10
+      },
+      "captions": [
+        {
+          "text": "KNOWING HIM, HE MUST BE *HIBERNATING.*",
+          "startAt": 0.22,
+          "endAt": 0.78,
+          "style": {
+            "bottom": "-20px",
+            "left": "16px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p03-03c",
+      "name": "12c. Let's Drop By",
+      "type": "panel",
+      "align": "left",
+      "heightVh": 115,
+      "theme": "paper",
+      "audioMood": "void",
+      "fxMode": "void",
+      "handheld": true,
+      "src": "./assets/pages/003/p03_left.webp",
+      "maxWidthPx": 420,
+      "camera": {
+        "zoomFrom": 1.04,
+        "zoomTo": 1.12,
+        "panXFrom": -8,
+        "panXTo": 8,
+        "panYFrom": 6,
+        "panYTo": -8
+      },
+      "captions": [
+        {
+          "text": "LET'S DROP BY. SEE WHAT HE'S BEEN *UP* *TO.*",
+          "startAt": 0.22,
+          "endAt": 0.78,
+          "style": {
+            "bottom": "-20px",
+            "left": "16px"
+          }
+        }
+      ],
+      "inkNotes": [
+        {
+          "text": "DON'T PLAY WITH ME",
+          "at": 0.28,
+          "style": {
+            "top": "22%",
+            "right": "-210px",
+            "fontSize": "clamp(16px, 1.9vw, 22px)",
+            "transform": "rotate(-7deg)"
+          }
+        },
+        {
+          "text": "WHY HOME? I'M HERE ONLY",
+          "at": 0.38,
+          "style": {
+            "bottom": "22%",
+            "right": "-245px",
+            "fontSize": "clamp(15px, 1.8vw, 21px)",
+            "transform": "rotate(6deg)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p03-04",
+      "name": "13. Am I Invisible?",
+      "type": "panel",
+      "heightVh": 145,
+      "theme": "dark",
+      "audioMood": "dread",
+      "fxMode": "dread",
+      "handheld": true,
+      "speedlines": 0.25,
+      "src": "./assets/pages/003/p04.webp",
+      "maxWidthPx": 920,
+      "mobileSplit": "rtl",
+      "camera": {
+        "zoomFrom": 1.24,
+        "zoomTo": 1.0,
+        "panXFrom": -36,
+        "panXTo": 20,
+        "panYFrom": 8,
+        "panYTo": -8
+      },
+      "interaction": {
+        "type": "hold",
+        "label": "HOLD TO REACH OUT",
+        "completedLabel": "NO RESPONSE..."
+      },
+      "captions": [
+        {
+          "text": "AM I *INVISIBLE* OR ARE THEY PLAYING A *PRANK?!*",
+          "startAt": 0.28,
+          "endAt": 0.78,
+          "style": {
+            "bottom": "-22px",
+            "left": "24px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "name": "End of Chapter 01",
+      "type": "end",
+      "heightVh": 90,
+      "theme": "dark",
+      "audioMood": "void",
+      "fxMode": "void",
+      "speedlines": 0,
+      "kicker": "THE WALKERS — CHAPTER 01 (PAGES 01–03)",
+      "title": "TO BE CONTINUED",
+      "cta": "REPLAY FROM TOP"
+    }
+  ]
+}

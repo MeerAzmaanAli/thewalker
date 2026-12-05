@@ -1,0 +1,11 @@
+# Raw high-res source pages & screen recordings (site uses assets/ .webp files)
+/*.png
+*.mp4
+*.clip
+*.psd
+
+# Python / OS / Editor artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

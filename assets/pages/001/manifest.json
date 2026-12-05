@@ -1,0 +1,42 @@
+[
+  {
+    "id": "p01",
+    "name": "Rooftop Pursuit",
+    "file": "assets/pages/001/p01.webp",
+    "width": 1800,
+    "height": 617,
+    "aspect": 2.9173
+  },
+  {
+    "id": "p02",
+    "name": "Trapped & Whistling",
+    "file": "assets/pages/001/p02.webp",
+    "width": 1800,
+    "height": 1553,
+    "aspect": 1.159
+  },
+  {
+    "id": "p03",
+    "name": "Alleyway Breath",
+    "file": "assets/pages/001/p03.webp",
+    "width": 1800,
+    "height": 1240,
+    "aspect": 1.4516
+  },
+  {
+    "id": "p04",
+    "name": "The Masked Stalker",
+    "file": "assets/pages/001/p04.webp",
+    "width": 1800,
+    "height": 1801,
+    "aspect": 0.9994
+  },
+  {
+    "id": "p05",
+    "name": "Found Ya",
+    "file": "assets/pages/001/p05.webp",
+    "width": 1800,
+    "height": 2696,
+    "aspect": 0.6677
+  }
+]

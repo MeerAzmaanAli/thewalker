@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>THE WALKERS — Interactive Manga Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Oswald:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <!-- Fixed HUD -->
+  <header class="hud-header">
+    <div class="brand-mark" id="brand-mark">
+      <span class="brand-dot"></span>
+      <span class="brand-name">THE WALKERS</span>
+    </div>
+    <nav class="hud-nav" aria-label="Chapter Navigation">
+      <button class="hud-btn active" data-action="top">EXPERIENCE</button>
+      <button class="hud-btn" data-action="scenes" id="scene-menu-btn">SCENES</button>
+    </nav>
+  </header>
+
+  <!-- Scene Jump Drawer -->
+  <aside class="scene-drawer" id="scene-drawer" aria-hidden="true">
+    <div class="scene-drawer-inner">
+      <div class="scene-drawer-title">CHAPTER 01 — SCENES</div>
+      <ul class="scene-list" id="scene-list"></ul>
+    </div>
+  </aside>
+
+  <!-- Fixed Full-Viewport Story Stage -->
+  <main id="stage" class="stage">
+    <!-- Background WebGL / Canvas FX Layer (ink wipes, speedlines, dust, film grain) -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Virtual-Scrolled Scene World -->
+    <div id="world" class="world"></div>
+
+    <!-- Fixed Foreground Vignette & Ink Transition Overlay -->
+    <canvas id="overlay-canvas" class="overlay-canvas" aria-hidden="true"></canvas>
+  </main>
+
+  <!-- Custom Slim Scrollbar (Santioni-inspired red thumb) -->
+  <div class="scrollbar-track" id="scrollbar-track" role="scrollbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="scrollbar-thumb" id="scrollbar-thumb"></div>
+  </div>
+
+  <!-- Bottom HUD: Scroll Hint & Audio Equalizer Toggle -->
+  <div class="scroll-hint" id="scroll-hint">
+    <span>SCROLL TO BEGIN</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+
+  <button class="audio-toggle" id="audio-toggle" aria-label="Toggle atmospheric audio" title="Toggle Audio">
+    <span class="audio-label" id="audio-label">SOUND OFF</span>
+    <span class="eq-bars" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+  </button>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

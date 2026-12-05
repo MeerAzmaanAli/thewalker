@@ -37,7 +37,7 @@
           "scale": 1.1
         },
         {
-          "src": "./assets/pages/001/p01_stalker.webp",
+          "src": "./assets/pages/001/p01_attacker.webp",
           "depth": 0.45,
           "z": 35,
           "scale": 1.0,
@@ -45,7 +45,7 @@
           "frameBreak": true
         },
         {
-          "src": "./assets/pages/001/p01_runner.webp",
+          "src": "./assets/pages/001/p01_dj.webp",
           "depth": 0.9,
           "z": 75,
           "scale": 1.02,
@@ -118,11 +118,33 @@
       "theme": "paper",
       "audioMood": "whistle",
       "fxMode": "whistle",
-      "anim": "tremble",
+      "handheld": true,
       "speedlines": 0,
       "noBox": true,
-      "src": "./assets/pages/001/p02.webp",
       "maxWidthPx": 720,
+      "layers": [
+        {
+          "src": "./assets/pages/001/p03_bg.webp",
+          "depth": -0.3,
+          "z": -90,
+          "scale": 1.06
+        },
+        {
+          "src": "./assets/pages/001/p03_attacker.webp",
+          "depth": 0.35,
+          "z": 25,
+          "scale": 1.0,
+          "anim": "breathe"
+        },
+        {
+          "src": "./assets/pages/001/p03_dj.webp",
+          "depth": 0.85,
+          "z": 75,
+          "scale": 1.02,
+          "anim": "breathe",
+          "frameBreak": true
+        }
+      ],
       "camera": {
         "zoomFrom": 1.0,
         "zoomTo": 1.09,

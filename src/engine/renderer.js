@@ -104,7 +104,11 @@ export class SceneRenderer {
         let hasFrameBreak = false;
 
         const splitImgSrc = spec.mobileSrc || spec.src;
-        if (this.isMobile && spec.mobileSplit && splitImgSrc) {
+        const activeLayers = (this.isMobile && Array.isArray(spec.mobileLayers) && spec.mobileLayers.length > 0)
+          ? spec.mobileLayers
+          : spec.layers;
+
+        if (this.isMobile && spec.mobileSplit && splitImgSrc && !activeLayers) {
           // On mobile, crop wide panels into 2 vertically stacked halves (RTL = right half first)
           frame.className = 'mobile-split-stack';
           frame.style.maxWidth = 'none';
@@ -119,8 +123,8 @@ export class SceneRenderer {
             card.appendChild(img);
             frame.appendChild(card);
           });
-        } else if (Array.isArray(spec.layers) && spec.layers.length > 0) {
-          spec.layers.forEach((layerSpec, li) => {
+        } else if (Array.isArray(activeLayers) && activeLayers.length > 0) {
+          activeLayers.forEach((layerSpec, li) => {
             const img = document.createElement('img');
             img.className = 'panel-img';
             img.src = layerSpec.src;
@@ -131,6 +135,9 @@ export class SceneRenderer {
               img.style.inset = '0';
               img.style.height = '100%';
               img.style.objectFit = 'cover';
+            }
+            if (layerSpec.style) {
+              Object.assign(img.style, layerSpec.style);
             }
             if (layerSpec.frameBreak) {
               hasFrameBreak = true;
@@ -143,6 +150,8 @@ export class SceneRenderer {
               depth: layerSpec.depth ?? 0,
               z: layerSpec.z ?? 0,
               baseScale: layerSpec.scale ?? 1,
+              offsetX: layerSpec.offsetX ?? 0,
+              offsetY: layerSpec.offsetY ?? 0,
               anim: layerSpec.anim || null,
             });
           });
@@ -436,7 +445,9 @@ export class SceneRenderer {
       }
 
       const lScale = zoom * (layer.baseScale || 1);
-      layer.el.style.transform = `translate3d(${(panX + px + lx).toFixed(1)}px, ${(lp + py + ly).toFixed(1)}px, ${layer.z}px) rotateZ(${lrot.toFixed(2)}deg) scale(${lScale.toFixed(3)})`;
+      const ox = layer.offsetX || 0;
+      const oy = layer.offsetY || 0;
+      layer.el.style.transform = `translate3d(${(panX + px + lx + ox).toFixed(1)}px, ${(lp + py + ly + oy).toFixed(1)}px, ${layer.z}px) rotateZ(${lrot.toFixed(2)}deg) scale(${lScale.toFixed(3)})`;
     }
 
     // Impact pulse

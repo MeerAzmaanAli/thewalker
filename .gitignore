@@ -5,6 +5,11 @@
 *.psd
 **/proper_cutouts/
 
+
+# Secrets / environment files
+.env
+.env.*
+
 # Python / OS / Editor artifacts
 __pycache__/
 *.pyc

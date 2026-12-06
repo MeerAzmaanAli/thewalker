@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>THE WALKERS — Director Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./studio.css" />
+</head>
+<body>
+  <!-- Passkey Gate -->
+  <div class="gate" id="passkey-gate">
+    <form class="gate-card" id="gate-form">
+      <div class="gate-kicker">THE WALKERS — AUTHOR ACCESS</div>
+      <h1 class="gate-title">ENTER PASSKEY</h1>
+      <input
+        type="password"
+        id="passkey-input"
+        class="gate-input"
+        inputmode="numeric"
+        placeholder="••••"
+        autocomplete="off"
+        autofocus
+      />
+      <div class="gate-error" id="gate-error"></div>
+      <button type="submit" class="btn primary full">UNLOCK STUDIO</button>
+    </form>
+  </div>
+
+  <!-- Studio Shell -->
+  <div class="studio hidden" id="studio-app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="dot"></span>
+        <span class="topbar-title">THE WALKERS // DIRECTOR STUDIO</span>
+        <span class="badge" id="draft-status">LIVE JSON</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="btn-reset" title="Discard local draft and reload data/chapter-01.json">RESET</button>
+        <button class="btn" id="btn-download" title="Download chapter-01.json">EXPORT JSON</button>
+        <button class="btn" id="btn-preview">OPEN TAB ↗</button>
+        <button class="btn" id="btn-gh-settings" title="Configure GitHub repo & token">GITHUB CONFIG</button>
+        <button class="btn primary" id="btn-sync-live" title="Push chapter-01.json & uploaded images directly to GitHub">SYNC TO LIVE</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left: Scene Timeline -->
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span>SCENES (<span id="scene-count">0</span>)</span>
+          <div class="sidebar-add">
+            <button class="btn sm primary" id="btn-add-panel">+ PANEL</button>
+            <button class="btn sm" id="btn-add-title">+ TITLE</button>
+            <button class="btn sm" id="btn-add-end">+ END</button>
+          </div>
+        </div>
+        <ul class="scene-items" id="scene-items"></ul>
+      </aside>
+
+      <!-- Center: Tabbed Director Inspector -->
+      <main class="inspector-wrap">
+        <div class="tabs" id="inspector-tabs">
+          <button class="tab active" data-tab="layers">1. LAYERS &amp; ART</button>
+          <button class="tab" data-tab="camera">2. CAMERA, BG &amp; FX</button>
+          <button class="tab" data-tab="dialogue">3. CALLOUTS &amp; INTERACTION</button>
+        </div>
+        <div class="inspector" id="inspector"></div>
+      </main>
+
+      <!-- Right: Embedded Live Preview -->
+      <aside class="preview-pane" id="preview-pane">
+        <div class="preview-head">
+          <span class="card-title">LIVE PREVIEW</span>
+          <div class="row-actions">
+            <button class="btn sm primary" id="btn-vp-desktop">DESKTOP</button>
+            <button class="btn sm" id="btn-vp-mobile">MOBILE</button>
+            <button class="btn sm" id="btn-vp-refresh" title="Refresh preview">↻</button>
+          </div>
+        </div>
+        <div class="preview-stage" id="preview-stage">
+          <iframe id="preview-frame" class="preview-frame" title="Live Manga Preview"></iframe>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- GitHub Sync Config Modal -->
+  <div class="modal hidden" id="gh-modal">
+    <form class="modal-card" id="gh-form">
+      <div class="gate-kicker">GITHUB PAGES DIRECT PUBLISH</div>
+      <h2 class="modal-title">SYNC TO LIVE SETTINGS</h2>
+      <p class="modal-desc">Stored locally in your browser only. Used when you click <strong>SYNC TO LIVE</strong> to commit uploaded images and <code>data/chapter-01.json</code> to GitHub.</p>
+      <div class="field">
+        <label>Repository (owner/repo)</label>
+        <input type="text" id="gh-repo" placeholder="username/the-walkers" required />
+      </div>
+      <div class="field">
+        <label>Branch</label>
+        <input type="text" id="gh-branch" value="main" required />
+      </div>
+      <div class="field">
+        <label>GitHub Personal Access Token (repo contents write)</label>
+        <input type="password" id="gh-token" placeholder="github_pat_..." required />
+      </div>
+      <div class="row-actions" style="justify-content: flex-end; margin-top: 6px;">
+        <button type="button" class="btn" id="btn-gh-cancel">CANCEL</button>
+        <button type="submit" class="btn primary">SAVE SETTINGS</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Image Crop & Prep Modal -->
+  <div class="modal hidden" id="crop-modal">
+    <div class="modal-card crop-card">
+      <div class="sub-item-head">
+        <div>
+          <div class="gate-kicker">PRE-UPLOAD CROPPER</div>
+          <h2 class="modal-title">CROP IMAGE</h2>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn sm primary" data-aspect="free">FREE</button>
+          <button type="button" class="btn sm" data-aspect="1.7778">16:9</button>
+          <button type="button" class="btn sm" data-aspect="1.3333">4:3</button>
+          <button type="button" class="btn sm" data-aspect="1">1:1</button>
+          <button type="button" class="btn sm" data-aspect="0.5625">9:16</button>
+          <button type="button" class="btn sm" id="btn-crop-reset">FULL</button>
+        </div>
+      </div>
+
+      <div class="crop-stage" id="crop-stage">
+        <canvas id="crop-canvas"></canvas>
+      </div>
+
+      <div class="sub-item-head">
+        <label class="field-check" style="padding-top: 0;">
+          <input type="checkbox" id="crop-trim-3px" checked />
+          <span>Trim 3px inward (strip border lines)</span>
+        </label>
+        <div class="row-actions">
+          <span class="badge" id="crop-dims">0 × 0</span>
+          <button type="button" class="btn" id="btn-crop-cancel">CANCEL</button>
+          <button type="button" class="btn primary" id="btn-crop-apply">APPLY &amp; UPLOAD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

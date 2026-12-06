@@ -4,8 +4,33 @@ import { FXEngine } from './engine/fx.js';
 import { AudioEngine } from './engine/audio.js';
 
 async function boot() {
-  const res = await fetch('./data/chapter-01.json');
-  const chapter = await res.json();
+  const params = new URLSearchParams(window.location.search);
+  let chapter = null;
+  if (params.get('preview') === 'draft') {
+    try {
+      const raw = localStorage.getItem('walkers_chapter_draft');
+      if (raw) chapter = JSON.parse(raw);
+      const upRaw = localStorage.getItem('walkers_upload_cache');
+      if (chapter && upRaw) {
+        const upMap = JSON.parse(upRaw);
+        const swap = (obj) => {
+          if (Array.isArray(obj)) obj.forEach(swap);
+          else if (obj && typeof obj === 'object') {
+            for (const [k, v] of Object.entries(obj)) {
+              if ((k === 'src' || k === 'mobileSrc') && typeof v === 'string' && upMap[v]) {
+                obj[k] = upMap[v];
+              } else swap(v);
+            }
+          }
+        };
+        swap(chapter);
+      }
+    } catch (_) {}
+  }
+  if (!chapter) {
+    const res = await fetch('./data/chapter-01.json');
+    chapter = await res.json();
+  }
 
   const stageEl = document.getElementById('stage');
   const worldEl = document.getElementById('world');
@@ -49,6 +74,7 @@ async function boot() {
           const isPaper = spec.theme === 'paper';
           stageEl.classList.toggle('theme-paper', isPaper);
           document.body.classList.toggle('theme-paper', isPaper);
+          stageEl.style.backgroundColor = spec.bgColor || '';
           fx.setSceneState({
             speedlines: spec.speedlines || 0,
             darkTheme: !isPaper,
@@ -139,6 +165,14 @@ async function boot() {
   });
 
   scroll.start();
+
+  const jumpId = params.get('scene');
+  if (jumpId) {
+    const targetScene = renderer.scenes.find((s) => s.spec.id === jumpId);
+    if (targetScene) {
+      requestAnimationFrame(() => scroll.scrollTo(targetScene.top, true));
+    }
+  }
 }
 
 boot();

@@ -176,7 +176,7 @@
       "name": "03. Trapped & Whistling",
       "type": "panel",
       "heightVh": 140,
-      "theme": "dark",
+      "theme": "paper",
       "audioMood": "whistle",
       "fxMode": "whistle",
       "handheld": true,

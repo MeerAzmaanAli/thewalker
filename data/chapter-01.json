@@ -218,7 +218,7 @@
           "src": "./assets/pages/001/p03_attacker_tight.webp",
           "depth": 0.35,
           "z": 25,
-          "scale": 3,
+          "scale": 8,
           "anim": "breathe",
           "style": {
             "position": "absolute",
@@ -230,7 +230,9 @@
             "objectFit": "contain",
             "left": "12%"
           },
-          "frameBreak": true
+          "frameBreak": true,
+          "offsetX": 250,
+          "offsetY": 50
         },
         {
           "src": "./assets/pages/001/p03_dj_tight.webp",
@@ -333,8 +335,7 @@
           "depth": 0.85,
           "z": 75,
           "scale": 1,
-          "anim": "tremble",
-          "frameBreak": true
+          "anim": "tremble"
         }
       ],
       "camera": {

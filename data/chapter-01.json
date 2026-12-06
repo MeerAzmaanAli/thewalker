@@ -306,7 +306,7 @@
       "name": "04. Found Ya",
       "type": "panel",
       "heightVh": 135,
-      "theme": "dark",
+      "theme": "paper",
       "audioMood": "dread",
       "fxMode": "dread",
       "handheld": true,

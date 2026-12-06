@@ -61,7 +61,22 @@
         <ul class="scene-items" id="scene-items"></ul>
       </aside>
 
-      <!-- Center: Tabbed Director Inspector -->
+      <!-- Center: Embedded Live Preview -->
+      <section class="preview-pane" id="preview-pane">
+        <div class="preview-head">
+          <span class="card-title">LIVE PREVIEW</span>
+          <div class="row-actions">
+            <button class="btn sm primary" id="btn-vp-desktop">DESKTOP 16:9</button>
+            <button class="btn sm" id="btn-vp-mobile">MOBILE 9:16</button>
+            <button class="btn sm" id="btn-vp-refresh" title="Refresh preview">↻</button>
+          </div>
+        </div>
+        <div class="preview-stage" id="preview-stage">
+          <iframe id="preview-frame" class="preview-frame" title="Live Manga Preview"></iframe>
+        </div>
+      </section>
+
+      <!-- Right: Tabbed Director Inspector -->
       <main class="inspector-wrap">
         <div class="tabs" id="inspector-tabs">
           <button class="tab active" data-tab="layers">1. LAYERS &amp; ART</button>
@@ -70,21 +85,6 @@
         </div>
         <div class="inspector" id="inspector"></div>
       </main>
-
-      <!-- Right: Embedded Live Preview -->
-      <aside class="preview-pane" id="preview-pane">
-        <div class="preview-head">
-          <span class="card-title">LIVE PREVIEW</span>
-          <div class="row-actions">
-            <button class="btn sm primary" id="btn-vp-desktop">DESKTOP</button>
-            <button class="btn sm" id="btn-vp-mobile">MOBILE</button>
-            <button class="btn sm" id="btn-vp-refresh" title="Refresh preview">↻</button>
-          </div>
-        </div>
-        <div class="preview-stage" id="preview-stage">
-          <iframe id="preview-frame" class="preview-frame" title="Live Manga Preview"></iframe>
-        </div>
-      </aside>
     </div>
   </div>
 

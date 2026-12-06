@@ -72,7 +72,22 @@ async function initStudio() {
   bindGitHubModal();
   renderSidebar();
   renderInspector();
+  fitPreviewFrame();
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(fitPreviewFrame).observe(previewStageEl);
+  }
   refreshPreview(true);
+}
+
+function fitPreviewFrame() {
+  if (!previewStageEl || !previewFrameEl) return;
+  const isMob = previewStageEl.classList.contains('mobile');
+  const targetW = isMob ? 390 : 1280;
+  const targetH = isMob ? 693 : 720;
+  const availW = Math.max(120, previewStageEl.clientWidth - 28);
+  const availH = Math.max(120, previewStageEl.clientHeight - 28);
+  const scale = Math.min(availW / targetW, availH / targetH, 1);
+  previewFrameEl.style.transform = `scale(${scale.toFixed(4)})`;
 }
 
 function refreshPreview(immediate = false) {
@@ -150,12 +165,14 @@ function bindTopbar() {
     previewStageEl.classList.remove('mobile');
     vpDesk.classList.add('primary');
     vpMob.classList.remove('primary');
+    fitPreviewFrame();
     refreshPreview(true);
   };
   vpMob.onclick = () => {
     previewStageEl.classList.add('mobile');
     vpMob.classList.add('primary');
     vpDesk.classList.remove('primary');
+    fitPreviewFrame();
     refreshPreview(true);
   };
   document.getElementById('btn-vp-refresh').onclick = () => refreshPreview(true);

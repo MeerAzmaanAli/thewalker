@@ -216,7 +216,7 @@
         },
         {
           "src": "./assets/pages/001/p03_attacker_tight.webp",
-          "depth": 0.35,
+          "depth": 0,
           "z": 25,
           "scale": 8,
           "anim": "breathe",

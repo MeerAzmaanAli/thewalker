@@ -152,6 +152,7 @@ export class SceneRenderer {
               baseScale: layerSpec.scale ?? 1,
               offsetX: layerSpec.offsetX ?? 0,
               offsetY: layerSpec.offsetY ?? 0,
+              rotate: layerSpec.rotate ?? 0,
               anim: layerSpec.anim || null,
             });
           });
@@ -447,7 +448,8 @@ export class SceneRenderer {
       const lScale = zoom * (layer.baseScale || 1);
       const ox = layer.offsetX || 0;
       const oy = layer.offsetY || 0;
-      layer.el.style.transform = `translate3d(${(panX + px + lx + ox).toFixed(1)}px, ${(lp + py + ly + oy).toFixed(1)}px, ${layer.z}px) rotateZ(${lrot.toFixed(2)}deg) scale(${lScale.toFixed(3)})`;
+      const baseRot = layer.rotate || 0;
+      layer.el.style.transform = `translate3d(${(panX + px + lx + ox).toFixed(1)}px, ${(lp + py + ly + oy).toFixed(1)}px, ${layer.z}px) rotateZ(${(baseRot + lrot).toFixed(2)}deg) scale(${lScale.toFixed(3)})`;
     }
 
     // Impact pulse

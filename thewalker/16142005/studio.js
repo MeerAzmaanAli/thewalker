@@ -620,9 +620,21 @@ function buildLayersCard(title, scene, key, isMobile) {
     const grid = document.createElement('div');
     grid.className = 'grid';
     grid.append(
+      field('Offset X (px)', 'number', layer.offsetX ?? 0, (v) => {
+        const n = Number(v);
+        if (n === 0 || v === '') delete layer.offsetX; else layer.offsetX = n;
+      }, '0', '2'),
+      field('Offset Y (px)', 'number', layer.offsetY ?? 0, (v) => {
+        const n = Number(v);
+        if (n === 0 || v === '') delete layer.offsetY; else layer.offsetY = n;
+      }, '0', '2'),
+      field('Rotate (deg)', 'number', layer.rotate ?? 0, (v) => {
+        const n = Number(v);
+        if (n === 0 || v === '') delete layer.rotate; else layer.rotate = n;
+      }, '0', '0.5'),
+      field('Scale', 'number', layer.scale ?? 1, (v) => { layer.scale = Number(v); }, '', '0.02'),
       field('Parallax Depth', 'number', layer.depth ?? 0, (v) => { layer.depth = Number(v); }, '', '0.05'),
       field('Z-Depth (px)', 'number', layer.z ?? 0, (v) => { layer.z = Number(v); }),
-      field('Scale', 'number', layer.scale ?? 1, (v) => { layer.scale = Number(v); }, '', '0.02'),
       selectField('Motion Loop', layer.anim || 'none', ['none', 'stalkerWalk', 'runnerStride', 'breathe', 'tremble'], (v) => {
         if (v === 'none') delete layer.anim; else layer.anim = v;
       }),

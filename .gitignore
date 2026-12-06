@@ -3,6 +3,7 @@
 *.mp4
 *.clip
 *.psd
+**/proper_cutouts/
 
 # Python / OS / Editor artifacts
 __pycache__/

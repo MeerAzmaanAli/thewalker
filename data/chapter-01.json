@@ -296,11 +296,33 @@
       "theme": "paper",
       "audioMood": "dread",
       "fxMode": "dread",
-      "anim": "tremble",
+      "handheld": true,
       "speedlines": 0.15,
       "impactAt": 0.48,
-      "src": "./assets/pages/001/p05.webp",
       "maxWidthPx": 520,
+      "layers": [
+        {
+          "src": "./assets/pages/001/p04_bg.webp",
+          "depth": -0.3,
+          "z": -90,
+          "scale": 1.06
+        },
+        {
+          "src": "./assets/pages/001/p04_attacker.webp",
+          "depth": 0.4,
+          "z": 25,
+          "scale": 1.0,
+          "anim": "breathe"
+        },
+        {
+          "src": "./assets/pages/001/p04_dj.webp",
+          "depth": 0.85,
+          "z": 75,
+          "scale": 1.0,
+          "anim": "tremble",
+          "frameBreak": true
+        }
+      ],
       "camera": {
         "zoomFrom": 1.02,
         "zoomTo": 1.1,
@@ -346,18 +368,98 @@
       "theme": "dark",
       "audioMood": "impact",
       "fxMode": "impact",
-      "anim": "breathe",
+      "handheld": true,
       "speedlines": 1.0,
       "impactAt": 0.45,
-      "src": "./assets/pages/001/p04.webp",
       "maxWidthPx": 640,
+      "layers": [
+        {
+          "src": "./assets/pages/001/p05_bg.webp",
+          "depth": -0.35,
+          "z": -90,
+          "scale": 1.08
+        },
+        {
+          "src": "./assets/pages/001/p05_fx.webp",
+          "depth": 0.1,
+          "z": -30,
+          "scale": 1.04,
+          "anim": "tremble"
+        },
+        {
+          "src": "./assets/pages/001/p05_attacker.webp",
+          "depth": 0.65,
+          "z": 45,
+          "scale": 1.02,
+          "anim": "breathe",
+          "frameBreak": true
+        },
+        {
+          "src": "./assets/pages/001/p05_dj.webp",
+          "depth": 1.0,
+          "z": 90,
+          "scale": 1.02,
+          "anim": "tremble",
+          "frameBreak": true
+        }
+      ],
+      "mobileLayers": [
+        {
+          "src": "./assets/pages/001/p05_bg_mobile.webp",
+          "depth": -0.35,
+          "z": -90,
+          "scale": 1.06
+        },
+        {
+          "src": "./assets/pages/001/p05_fx.webp",
+          "depth": 0.1,
+          "z": -30,
+          "scale": 1.15,
+          "anim": "tremble"
+        },
+        {
+          "src": "./assets/pages/001/p05_attacker_tight.webp",
+          "depth": 0.65,
+          "z": 45,
+          "scale": 1.0,
+          "anim": "breathe",
+          "frameBreak": true,
+          "style": {
+            "position": "absolute",
+            "width": "82%",
+            "height": "auto",
+            "left": "20%",
+            "top": "24%",
+            "right": "auto",
+            "bottom": "auto",
+            "objectFit": "contain"
+          }
+        },
+        {
+          "src": "./assets/pages/001/p05_dj.webp",
+          "depth": 1.0,
+          "z": 90,
+          "scale": 1.0,
+          "anim": "tremble",
+          "frameBreak": true,
+          "style": {
+            "position": "absolute",
+            "width": "100%",
+            "height": "auto",
+            "left": "0",
+            "top": "auto",
+            "bottom": "0",
+            "objectFit": "contain"
+          }
+        }
+      ],
       "camera": {
         "zoomFrom": 1.0,
-        "zoomTo": 1.16,
-        "panXFrom": 8,
+        "zoomTo": 1.14,
+        "panXFrom": 6,
         "panXTo": -4,
-        "panYFrom": 16,
-        "panYTo": -14
+        "panYFrom": 12,
+        "panYTo": -12
       },
       "interaction": {
         "type": "hold",

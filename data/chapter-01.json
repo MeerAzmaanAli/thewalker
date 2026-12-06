@@ -218,24 +218,25 @@
           "src": "./assets/pages/001/p03_attacker_tight.webp",
           "depth": 0.35,
           "z": 25,
-          "scale": 1,
+          "scale": 3,
           "anim": "breathe",
           "style": {
             "position": "absolute",
             "width": "22%",
             "height": "auto",
-            "left": "12%",
             "top": "46%",
             "right": "auto",
             "bottom": "auto",
-            "objectFit": "contain"
-          }
+            "objectFit": "contain",
+            "left": "12%"
+          },
+          "frameBreak": true
         },
         {
           "src": "./assets/pages/001/p03_dj_tight.webp",
-          "depth": 0.85,
-          "z": 75,
-          "scale": 1,
+          "depth": 0,
+          "z": 53,
+          "scale": 2,
           "anim": "breathe",
           "frameBreak": true,
           "style": {

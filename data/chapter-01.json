@@ -698,7 +698,6 @@
       "theme": "paper",
       "audioMood": "void",
       "fxMode": "void",
-      "noBox": true,
       "anim": "breathe",
       "src": "./assets/pages/003/p01.webp",
       "maxWidthPx": 640,
@@ -731,7 +730,6 @@
       "theme": "paper",
       "audioMood": "whistle",
       "fxMode": "void",
-      "noBox": true,
       "src": "./assets/pages/003/p02.webp",
       "maxWidthPx": 680,
       "camera": {
